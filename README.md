@@ -14,8 +14,11 @@ sentimentAnalysis/
 │   ├── metrics.py     # Accuracy, precision, recall, F1, confusion matrix PNG/JSON
 │   ├── train.py       # Fine-tuning loop with AdamW & linear warmup/decay scheduler
 │   ├── evaluate.py    # Checkpoint evaluation CLI
-│   └── predict.py     # CLI inference for new social posts or product reviews
-└── tests/             # Pytest suite for data, model, metrics, and inference
+│   ├── predict.py     # CLI inference for new social posts or product reviews
+│   ├── server.py      # Localhost web server & /api/predict endpoint
+│   └── web/
+│       └── index.html # Interactive localhost sentiment testing UI
+└── tests/             # Pytest suite for data, model, metrics, server, and inference
 ```
 
 ## Setup
@@ -70,6 +73,14 @@ Train on a custom CSV dataset:
 ```powershell
 .venv\Scripts\python.exe -m src.predict --checkpoint-dir outputs/bert_demo --text "I absolutely love this new phone!" "Shipping took 3 days, nothing special." "Worst customer support ever."
 ```
+
+### Run the Localhost Web App
+
+```powershell
+.venv\Scripts\python.exe -m src.server --checkpoint-dir outputs/bert_demo --host 127.0.0.1 --port 8000
+```
+
+Then open http://127.0.0.1:8000 in your browser.
 
 ## Running Tests
 
