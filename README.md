@@ -7,6 +7,9 @@ End-to-end 3-class sentiment classification (`negative`, `neutral`, `positive`) 
 ```text
 sentimentAnalysis/
 ├── requirements.txt
+├── streamlit_app.py   # Streamlit app (Single Text, Batch CSV, Metrics tabs)
+├── .streamlit/
+│   └── config.toml    # Streamlit theme configuration
 ├── src/
 │   ├── config.py      # Label mappings and TrainConfig hyperparameters
 │   ├── data.py        # HF TweetEval & CSV dataset loading, cleaning, BERT tokenization
@@ -74,13 +77,28 @@ Train on a custom CSV dataset:
 .venv\Scripts\python.exe -m src.predict --checkpoint-dir outputs/bert_demo --text "I absolutely love this new phone!" "Shipping took 3 days, nothing special." "Worst customer support ever."
 ```
 
-### Run the Localhost Web App
+### Run the Localhost Web App (Built-in Server)
 
 ```powershell
 .venv\Scripts\python.exe -m src.server --checkpoint-dir outputs/bert_demo --host 127.0.0.1 --port 8000
 ```
 
 Then open http://127.0.0.1:8000 in your browser.
+
+### Run the Streamlit App Locally
+
+```powershell
+.venv\Scripts\streamlit.exe run streamlit_app.py
+```
+
+### Deploy with Streamlit
+
+- **Hugging Face Spaces (recommended — 16 GB free RAM)**:
+  1. Create a Space with the **Streamlit** SDK and link or push this repository (pointing Space app file to `streamlit_app.py`).
+  2. Upload your fine-tuned checkpoint (`model_weights.pt`, `model_meta.json`, `tokenizer.json`, `tokenizer_config.json`) to a Hugging Face Model repo and set `SENTIMENT_HF_REPO=<username>/<model-repo>` in Space variables (or push the checkpoint directly to the Space using Git LFS).
+- **Streamlit Community Cloud**:
+  1. Connect `Arjun173/SentimentAnalysis` on https://share.streamlit.io with main file `streamlit_app.py`.
+  2. Add `SENTIMENT_HF_REPO = "<username>/<model-repo>"` under App **Secrets** so the app downloads your fine-tuned checkpoint at startup.
 
 ## Running Tests
 

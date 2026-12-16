@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -13,20 +12,12 @@ from typing import Any
 
 import torch
 
+from src.config import configure_local_hf_cache
 from src.model import load_checkpoint
 from src.predict import predict_texts
 
 
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _DEFAULT_HTML_PATH = Path(__file__).resolve().parent / "web" / "index.html"
-
-
-def configure_local_hf_cache() -> None:
-    """Default HF_HOME to the project-local .hf_cache directory when present."""
-    if "HF_HOME" not in os.environ:
-        local_cache = _PROJECT_ROOT / ".hf_cache"
-        if local_cache.exists():
-            os.environ["HF_HOME"] = str(local_cache)
 
 
 class SentimentService:

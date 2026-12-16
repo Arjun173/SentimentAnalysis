@@ -1,13 +1,25 @@
 """Configuration, label mappings, and hyperparameters for BERT sentiment analysis."""
 
 from dataclasses import asdict, dataclass
+import os
 from pathlib import Path
 from typing import Dict
 
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LABEL_NAMES = ("negative", "neutral", "positive")
 ID2LABEL: Dict[int, str] = {idx: name for idx, name in enumerate(LABEL_NAMES)}
 LABEL2ID: Dict[str, int] = {name: idx for idx, name in enumerate(LABEL_NAMES)}
+
+
+def configure_local_hf_cache() -> Path | None:
+    """Default HF_HOME to the project-local .hf_cache directory when present."""
+    if "HF_HOME" not in os.environ:
+        local_cache = PROJECT_ROOT / ".hf_cache"
+        if local_cache.exists():
+            os.environ["HF_HOME"] = str(local_cache)
+            return local_cache
+    return Path(os.environ["HF_HOME"]) if "HF_HOME" in os.environ else None
 
 
 @dataclass
